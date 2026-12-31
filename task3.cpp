@@ -1,17 +1,18 @@
-// Task 3: Count lines, words and characters in input.txt
+// Task 3: Demonstrate safe file checking and correct average calculation
 #include <fstream>
 #include <iostream>
-#include <string>
-#include <sstream>
 int main() {
-    std::ifstream file("input.txt");
-    if (!file) { std::cout << "input.txt not found.\n"; return 1; }
-    std::string line; long long lines=0, words=0, characters=0;
-    while (std::getline(file,line)) {
-        ++lines; characters += static_cast<long long>(line.size()) + 1;
-        std::istringstream stream(line); std::string word;
-        while (stream >> word) ++words;
+    std::ifstream file("marks.txt");
+    if (!file) {
+        std::cout << "Runtime issue prevented: marks.txt could not be opened.\n";
+        return 1;
     }
-    if (lines > 0) --characters; // getline removes the final newline if present
-    std::cout << "Lines: " << lines << "\nWords: " << words << "\nCharacters: " << characters << '\n';
+    double mark, total=0;
+    int count=0;
+    while (file >> mark) {
+        if (mark < 0 || mark > 100) continue;
+        total += mark; ++count;
+    }
+    if (count == 0) std::cout << "No valid marks found.\n";
+    else std::cout << "Average: " << total / count << '\n';
 }

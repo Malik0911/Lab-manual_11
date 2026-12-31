@@ -1,14 +1,24 @@
-// Task 4: Copy input.txt to uppercase.txt
-#include <cctype>
-#include <fstream>
+// Task 4: grade_points() function with ten assertions
+#include <cassert>
 #include <iostream>
-#include <string>
+int grade_points(double marks) {
+    if (marks < 0 || marks > 100) return -1;
+    if (marks >= 85) return 4;
+    if (marks >= 70) return 3;
+    if (marks >= 60) return 2;
+    if (marks >= 50) return 1;
+    return 0;
+}
 int main() {
-    std::ifstream input("input.txt");
-    if (!input) { std::cout << "input.txt not found.\n"; return 1; }
-    std::ofstream output("uppercase.txt");
-    if (!output) return 1;
-    char ch;
-    while (input.get(ch)) output.put(static_cast<char>(std::toupper(static_cast<unsigned char>(ch))));
-    std::cout << "Uppercase copy created.\n";
+    assert(grade_points(0)==0);
+    assert(grade_points(49)==0);
+    assert(grade_points(50)==1);
+    assert(grade_points(59)==1);
+    assert(grade_points(60)==2);
+    assert(grade_points(69)==2);
+    assert(grade_points(70)==3);
+    assert(grade_points(84)==3);
+    assert(grade_points(85)==4);
+    assert(grade_points(100)==4);
+    std::cout << "All grade_points tests passed.\n";
 }

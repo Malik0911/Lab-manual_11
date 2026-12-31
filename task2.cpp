@@ -1,23 +1,24 @@
-// Task 2: Read students.csv and write grades_report.txt
-#include <fstream>
+// Task 2: Ten boundary test cases for the assumed grading scale
+#include <cassert>
 #include <iostream>
-#include <sstream>
-#include <string>
+int gradePoints(double marks) {
+    if (marks < 0 || marks > 100) return -1;
+    if (marks >= 85) return 4;
+    if (marks >= 70) return 3;
+    if (marks >= 60) return 2;
+    if (marks >= 50) return 1;
+    return 0;
+}
 int main() {
-    std::ifstream input("students.csv");
-    if (!input) { std::cout << "students.csv not found.\n"; return 1; }
-    std::ofstream output("grades_report.txt");
-    if (!output) return 1;
-    std::string line; int accepted=0, rejected=0;
-    while (std::getline(input,line)) {
-        std::stringstream ss(line); std::string name, markText;
-        if (!std::getline(ss,name,',') || !std::getline(ss,markText)) { ++rejected; continue; }
-        try {
-            size_t used=0; double marks=std::stod(markText,&used);
-            if (used!=markText.size() || marks<0 || marks>100) { ++rejected; continue; }
-            std::string grade = marks>=85?"A":marks>=70?"B":marks>=60?"C":marks>=50?"D":"F";
-            output << name << ',' << marks << ',' << grade << '\n'; ++accepted;
-        } catch (...) { ++rejected; }
-    }
-    std::cout << "Accepted rows: " << accepted << "\nRejected rows: " << rejected << '\n';
+    assert(gradePoints(0)==0);
+    assert(gradePoints(49)==0);
+    assert(gradePoints(50)==1);
+    assert(gradePoints(59)==1);
+    assert(gradePoints(60)==2);
+    assert(gradePoints(69)==2);
+    assert(gradePoints(70)==3);
+    assert(gradePoints(84)==3);
+    assert(gradePoints(85)==4);
+    assert(gradePoints(100)==4);
+    std::cout << "All 10 boundary tests passed.\n";
 }
